@@ -71,6 +71,7 @@ VIDEO_DQ_FLAGS = [
     "flag_status_contradiction_live",
     "flag_empty_tags",
     "flag_empty_competition_struct",
+    "flag_missing_live_match",
 ]
 
 

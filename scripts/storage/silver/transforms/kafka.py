@@ -199,10 +199,19 @@ def transform_events(df_bronze: DataFrame) -> DataFrame:
         )
         
         # Invalid watch_time values (<=0 or >120)
+        # .withColumn(
+        #     "dq_invalid_watch_time",
+        #     F.col("watch_time_sec").isNotNull() &
+        #     ((F.col("watch_time_sec") <= 0) | (F.col("watch_time_sec") > 120))
+        # )
         .withColumn(
             "dq_invalid_watch_time",
-            F.col("watch_time_sec").isNotNull() &
-            ((F.col("watch_time_sec") <= 0) | (F.col("watch_time_sec") > 120))
+            F.col("watch_time_sec").isNotNull() & 
+            (
+                (F.col("watch_time_sec") < 0) |
+                (F.col("watch_time_sec") > 120) |
+                ((F.col("interaction_type") != "complete") & (F.col("watch_time_sec") == 0))
+            )
         )
         
         # Explicit negative or zero watch_time
