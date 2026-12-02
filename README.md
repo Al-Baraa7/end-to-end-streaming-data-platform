@@ -47,16 +47,16 @@ flowchart LR
 
 | Tool | Role | Why |
 |------|------|-----|
-| PostgreSQL | Relational source system | Structured transactional data (users, subscriptions, payments) |
-| MongoDB | NoSQL source system | Semi-structured document data (video metadata) |
-| Kafka (Aiven Cloud) | Event streaming backbone | Decouples event production from consumption |
-| Apache Spark | Distributed processing engine | Powers Bronze → Silver → Gold transformations |
-| Docker | Local infrastructure orchestration | Runs full stack (Spark, PostgreSQL, MongoDB, MinIO) consistently |
-| MinIO | Simulated cloud storage | S3-compatible local storage; native Spark S3A integration |
-| DuckDB | Analytics warehouse | **In Progress** — exploratory notebook (`scripts/analytics_zone/dk.ipynb`); zero-copy query layer on Gold Parquet not yet built |
-| Power BI | Business intelligence | **In Progress** — no deployed dashboards or semantic model yet |
-| Pytest | Test framework | 30 deterministic simulator tests |
-| Custom Assertion Framework | Validation engine | 93-check Gold validation suite (Great Expectations-style) |
+| **PostgreSQL** | Relational source system | Structured transactional data (users, subscriptions, payments) |
+| **MongoDB** | NoSQL source system | Semi-structured document data (video metadata) |
+| **Kafka** (Aiven Cloud) | Event streaming backbone | Decouples event production from consumption |
+| **Apache Spark** | Distributed processing engine | Powers Bronze → Silver → Gold transformations |
+| **Docker** | Local infrastructure orchestration | Runs full stack (Spark, PostgreSQL, MongoDB, MinIO) consistently |
+| **MinIO** | Simulated cloud storage | S3-compatible local storage; native Spark S3A integration |
+| **DuckDB** | Analytics warehouse | Materializes all 11 Gold Star Schema tables from MinIO Parquet with referential integrity validation |
+| **Power BI** | Business intelligence | 2-page executive dashboard built on an 11-table Star Schema & 10 core DAX measures |
+| **Pytest** | Test framework | 30 deterministic simulator tests |
+| **Custom Assertion Framework** | Validation engine | 93-check Gold validation suite (Great Expectations-style) |
 
 ## Gold Layer — Star Schema (11 Tables)
 
@@ -98,6 +98,16 @@ python3 -m scripts.storage.gold.validation.run_validation --suite business
 ```
 
 Each check returns a structured `ValidationResult` with `check_name`, `passed`, `message`, and optional `details`/`violation_count`. The master suite exits non-zero on any failure.
+
+### Expected Referential Incompleteness (By Design)
+
+The Gold Star Schema implements **curated clean dimensions** (via Entity Quality Gates) paired with **comprehensive fact tables** (`LEFT JOIN`), enforcing bounded mapping SLAs rather than dropping valid business events:
+
+| FK Relationship | Null-FK Count | Root Cause | Validation Guardrail |
+| :--- | :--- | :--- | :--- |
+| `fact_subscription → dim_plan_pricing` | `246` | Injected `INVALID_PLAN` records (`3.5%` anomaly rate) have no matching pricing tier | `price_mismatch_flag_rate ≤ 5%` |
+| `fact_event → dim_user` | `194` | Users failing critical DQ checks are dropped from `dim_user`; events remain with `user_sk = NULL` | `user_sk_mapping_rate ≥ 95%` |
+| `fact_event → dim_video` | `156` | Videos failing DQ checks are dropped from `dim_video`; events remain with `video_sk = NULL` | `video_sk_mapping_rate ≥ 90%` |
 
 ## Simulation Engine — 8 Phases, 4 Quality Gates
 
@@ -281,14 +291,29 @@ flowchart LR
   python3 -m scripts.storage.gold.validation.run_validation --fail-fast
   ```
 
+## Analytics & Business Intelligence (`Power BI`)
+
+The Gold Star Schema (6 dimensions + 5 facts) is materialized into DuckDB (`scripts/analytics_zone/dk.ipynb`) and connected to a two-page Power BI semantic model (`scripts/analytics_zone/sports_Analytics.pbix`) featuring **10 core DAX measures**.
+
+### Star Schema Semantic Model (11 Tables)
+![Star Schema Model](docs/images/star_schema_model.png)
+
+### Executive Dashboards
+* **Page 1 — Revenue & Subscriptions:** Tracks Active ARR (`$52.06K`), Active MRR (`$4.34K`), Active Subscriptions (`2K`), Collected Revenue (`$97.85K`), and Billing Mismatch Rate (`0.06%`) across plans and countries.
+![Revenue & Subscriptions Dashboard](docs/images/dashboard_revenue.png)
+
+* **Page 2 — Content & Engagement:** Tracks Total Event Plays (`6K`), Total Watch Hours (`78.11`), Average Daily Active Users (`19.03`), and Average Watch Duration (`45.32s`) across devices and competitions (`RSL`, `KINGS_CUP`).
+![Content & Engagement Dashboard](docs/images/dashboard_engagement.png)
+
 ## Roadmap
 
-- [ ] DuckDB direct query layer on Gold Parquet (zero-copy) — **in progress**
-- [ ] Power BI semantic model with pre-built measures — **in progress**
+- [x] DuckDB query layer on Gold Parquet (`scripts/analytics_zone/dk.ipynb`)
+- [x] Power BI semantic model with pre-built DAX measures (`scripts/analytics_zone/sports_Analytics.pbix`)
 - [ ] Structured Streaming migration for Silver (batch → continuous)
 - [ ] Airflow/Dagster orchestration for end-to-end pipeline scheduling
 - [ ] Great Expectations integration for Silver/Gold contract testing
 - [ ] Performance benchmarks: Spark tuning, partition strategies, MinIO throughput
+-
 
 ## License
 

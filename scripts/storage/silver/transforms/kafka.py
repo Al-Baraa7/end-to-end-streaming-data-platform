@@ -217,8 +217,10 @@ def transform_events(df_bronze: DataFrame) -> DataFrame:
         # Explicit negative or zero watch_time
         .withColumn(
             "dq_watch_time_negative_or_zero",
-            F.col("watch_time_sec").isNotNull() & (F.col("watch_time_sec") <= 0)
+            #F.col("watch_time_sec").isNotNull() & (F.col("watch_time_sec") <= 0)
+            F.col("watch_time_sec").isNotNull() & ((F.col("watch_time_sec") < 0) | ((F.col("interaction_type") != "complete") & (F.col("watch_time_sec") == 0)))
         )
+        
         
         # Watch time exceeds video duration (play events with >7200s)
         .withColumn(
