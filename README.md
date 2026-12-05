@@ -65,7 +65,7 @@ flowchart LR
 |-------|-------|---------------|---------|
 | `dim_user` | One row per user | `user_sk` | Conformed user dimension with country, status, tenure |
 | `dim_plan_pricing` | One row per plan/pricing combination | `plan_pricing_sk` | Centralized pricing reference (R15: single source of truth) |
-| `dim_device` | One row per device type | `device_sk` | Device classification (mobile, tv, desktop, tablet) |
+| `dim_device` | One row per device type | `device_sk` | Device classification (mobile, tv, web) |
 | `dim_date` | One row per day | `date_sk` | Calendar dimension covering simulation horizon (2025-01-01 to 2027-12-31) |
 | `dim_match` | One row per match | `match_sk` | Football match metadata (competition, teams, kickoff) |
 | `dim_video` | One row per video | `video_sk` | Video metadata linked to match (content_type, duration, status) |

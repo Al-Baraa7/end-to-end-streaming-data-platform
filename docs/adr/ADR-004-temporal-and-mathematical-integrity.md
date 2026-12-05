@@ -1,5 +1,14 @@
 # ADR-004: Temporal and Mathematical Integrity in Event Simulation
+## Table of Contents
 
+- [Status](#status)
+- [Context](#context)
+- [Decision](#decision)
+- [Consequences](#consequences)
+- [Implementation References](#implementation-references)
+- [Migration Path](#migration-path)
+
+---
 ## Status
 **Approved** — 2026-10-15 · revised 2026-10-22 (R13 behaviour-first event budget, R4/R5 match identity & window integrity)
 
