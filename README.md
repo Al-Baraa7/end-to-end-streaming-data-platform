@@ -11,7 +11,10 @@
 
 This project implements a football-video streaming data platform end-to-end: three source systems (PostgreSQL, MongoDB, Kafka), Medallion Architecture (Bronze → Silver → Gold), and a 93-check validation suite on the Gold layer.
 
-The simulation engine generates deterministic, referentially-consistent test data across all sources using an 8-phase orchestration pipeline with 4 progressive quality gates. The Gold layer is an 11-table star schema (6 dimensions, 5 facts). Everything runs in Docker (Spark, PostgreSQL, MongoDB, MinIO) with Kafka on Aiven Cloud. The analytics layer (DuckDB + Power BI) is **in progress** — see Roadmap.
+The simulation engine generates deterministic, referentially-consistent test data across all sources using an 8-phase orchestration pipeline with 4 progressive quality gates. 
+The Gold layer is an 11-table star schema (6 dimensions, 5 facts). 
+Everything runs in Docker (Spark, PostgreSQL, MongoDB, MinIO) with Kafka on Aiven Cloud.
+The analytics layer (DuckDB + Power BI) is **complete** — see [Analytics & Business Intelligence](#analytics--business-intelligence--power-bi-).
 
 ```mermaid
 flowchart LR
@@ -23,8 +26,8 @@ flowchart LR
     SV --> SVAL[Silver Validation]
     SVAL --> GD[Gold Layer<br/>11-Table Star Schema]
     GD --> GVAL[Gold Validation<br/>93 Checks]
-    GVAL --> DK[DuckDB<br/>Analytics Warehouse<br/><sub>In Progress</sub>]
-    DK --> PBI[Power BI<br/>Business Intelligence<br/><sub>In Progress</sub>]
+    GVAL --> DK[DuckDB<br/>Analytics Warehouse]
+    DK --> PBI[Power BI<br/>Business Intelligence]
 
     style BZ fill:#cd7f32
     style SV fill:#c0c0c0
@@ -159,6 +162,13 @@ Located in `tests/simulator/`:
 ```bash
 py -m pytest tests/simulator/ -v
 ```
+## Documentation
+
+- **[System Architecture & End-to-End Lineage](docs/architecture.md)** — Full pipeline blueprint, Mermaid diagrams, and Simulation-to-BI lineage.
+- **[Gold Star Schema Data Dictionary](docs/data_dictionary.md)** — Column-level definitions for all 11 Gold tables and 10 DAX measures.
+- **[Operations & Execution Runbook](docs/runbook.md)** — Step-by-step execution order, idempotency rules, and troubleshooting guide.
+- **[Architecture Decision Records (ADRs)](docs/adr/)** — Key architectural trade-offs (`ADR-001` through `ADR-005`).
+
 ## Quick Start
 
 ### Prerequisites
@@ -264,7 +274,7 @@ At completion: Gold tables exist as Parquet in MinIO (`s3a://gold/`), validated 
 │       ├── test_pristine_objects.py
 │       ├── conftest.py
 │       └── __init__.py
-└── docs/                               # Development notes and technical logs
+└── docs/                               # Architecture blueprint, data dictionary, runbook, images & 5 ADRs
 ```
 ## Development Workflow
 
