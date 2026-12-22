@@ -43,7 +43,7 @@ flowchart LR
 | **Bronze** | 3 PySpark ingestion scripts (`postgres_to_bronze.py`, `mongo_to_bronze.py`, `kafka_to_bronze.py`) writing raw Parquet to MinIO | ✅ Complete |
 | **Silver** | 3 transform modules + 3 validators + 3 job orchestrators + exploration notebooks per source (EDA/transform/validation combined) | ✅ Complete |
 | **Gold** | **11-table Star Schema** (6 dimensions + 5 facts) written to MinIO/Parquet | ✅ Complete |
-| **Validation** | **93 automated checks** across 3 suites: Schema/Counts (22), Keys/Integrity (25), Business Rules (46) | ✅ 93/93 passing |
+| **Validation** | **93 automated checks** across 3 suites: Schema/Counts (22), Keys/Integrity (25), Business Rules (45) | ✅ 92/92 passing |
 | **Simulation** | 8-phase orchestration, 4 progressive quality gates, 3.5% anomaly target, deterministic replay (seed=42) | ✅ 30/30 tests passing |
 
 ## Tech Stack
@@ -83,14 +83,14 @@ flowchart LR
 | `fact_user_daily` | One row per user per day | `user_sk`, `date_sk` | Daily user activity rollup (sessions, watch_time, events, active_flag) |
 
 All tables exported via `scripts.storage.gold.__init__` with declared schema contracts (`*_SCHEMA` constants).
-## Validation Suite — 93 Checks, 3 Suites
+## Validation Suite — 92 Checks, 3 Suites
 
 | Suite | Checks | Coverage | CLI Flag |
 |-------|--------|----------|----------|
 | **Schema & Row Counts** | **22** | 11 tables × (existence + row_count > 0 + schema conformance) | `--suite schema` |
 | **PK Uniqueness & FK Integrity** | **25** | 11 Primary Keys + 14 Foreign Key relationships | `--suite keys` |
-| **Business Rules** | **46** | Revenue consistency, payment validation, event quality, engagement reconciliation, user daily rollup, date partition alignment, device/video consistency | `--suite business` |
-| **Total** | **93** | All Gold tables, all domains | `--suite all` |
+| **Business Rules** | **45** | Revenue consistency, payment validation, event quality, engagement reconciliation, user daily rollup, date partition alignment, device/video consistency | `--suite business` |
+| **Total** | **92** | All Gold tables, all domains | `--suite all` |
 
 **Runner** (executes inside Spark/Jupyter Docker container):
 ```bash

@@ -252,7 +252,7 @@ python3 scripts/storage/gold/fact_video_engagement.py
 
 ### Step 5 — Gold Validation (Inside Container)
 
-Run the 93-check Gold validation suite before serving to analytics.
+Run the 92-check Gold validation suite before serving to analytics.
 
 ```bash
 # Full validation (all suites)
@@ -264,7 +264,7 @@ python3 -m scripts.storage.gold.validation.run_validation --suite schema --fail-
 # PK/FK integrity checks only (25 checks)
 python3 -m scripts.storage.gold.validation.run_validation --suite keys
 
-# Business rule checks only (46 checks)
+# Business rule checks only (45 checks)
 python3 -m scripts.storage.gold.validation.run_validation --suite business
 ```
 
@@ -273,8 +273,8 @@ python3 -m scripts.storage.gold.validation.run_validation --suite business
 |-------|--------|----------|
 | `schema` | 22 | Table existence, row counts > 0, schema conformance (11 tables) |
 | `keys` | 25 | Primary key uniqueness, foreign key integrity (14 relationships) |
-| `business` | 46 | Revenue consistency, payment validation, event quality, engagement reconciliation, user daily rollup, date partition alignment, device/video consistency |
-| `all` | 93 | Combined all three suites |
+| `business` | 45 | Revenue consistency, payment validation, event quality, engagement reconciliation, user daily rollup, date partition alignment, device/video consistency |
+| `all` | 92 | Combined all three suites |
 
 **Exit Code**: Non-zero on any failure. Fix issues before proceeding to analytics.
 

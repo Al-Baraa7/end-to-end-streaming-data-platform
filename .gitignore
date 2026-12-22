@@ -12,3 +12,5 @@ scripts/storage/silver/notebooks/archive/
 .pytest_cache/
 *.duckdb
 *.duckdb.wal
+study-notes/
+.clinerules
