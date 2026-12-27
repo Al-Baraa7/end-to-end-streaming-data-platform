@@ -4,7 +4,7 @@
 
 [![Status](https://img.shields.io/badge/status-core%20pipeline%20complete-brightgreen)]()
 [![Stack](https://img.shields.io/badge/stack-Docker%2C%20Spark%2C%20Kafka%2C%20DuckDB-blue)]()
-[![Tests](https://img.shields.io/badge/tests-30%20passing%2C%2092%20checks-blueviolet)]()
+[![Tests](https://img.shields.io/badge/tests-30%20passing%20%7C%2092%20checks-blueviolet)]()
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)]()
 
 ## Overview
