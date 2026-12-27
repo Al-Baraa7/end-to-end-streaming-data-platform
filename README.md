@@ -1,15 +1,15 @@
 # End-to-End Streaming Data Platform
 
-> A sports-streaming data platform with multi-source ingestion, event-driven processing, and Medallion Architecture — built with Docker, Kafka, Spark, and a 93-check validation suite.
+> A sports-streaming data platform with multi-source ingestion, event-driven processing, and Medallion Architecture — built with Docker, Kafka, Spark, and a 92-check validation suite.
 
 [![Status](https://img.shields.io/badge/status-core%20pipeline%20complete-brightgreen)]()
 [![Stack](https://img.shields.io/badge/stack-Docker%2C%20Spark%2C%20Kafka%2C%20DuckDB-blue)]()
-[![Tests](https://img.shields.io/badge/tests-30%20passing%2C%2093%20checks-blueviolet)]()
+[![Tests](https://img.shields.io/badge/tests-30%20passing%2C%2092%20checks-blueviolet)]()
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)]()
 
 ## Overview
 
-This project implements a football-video streaming data platform end-to-end: three source systems (PostgreSQL, MongoDB, Kafka), Medallion Architecture (Bronze → Silver → Gold), and a 93-check validation suite on the Gold layer.
+This project implements a football-video streaming data platform end-to-end: three source systems (PostgreSQL, MongoDB, Kafka), Medallion Architecture (Bronze → Silver → Gold), and a 92-check validation suite on the Gold layer.
 
 The simulation engine generates deterministic, referentially-consistent test data across all sources using an 8-phase orchestration pipeline with 4 progressive quality gates. 
 The Gold layer is an 11-table star schema (6 dimensions, 5 facts). 
@@ -25,7 +25,7 @@ flowchart LR
     BZ --> SV[Silver Layer]
     SV --> SVAL[Silver Validation]
     SVAL --> GD[Gold Layer<br/>11-Table Star Schema]
-    GD --> GVAL[Gold Validation<br/>93 Checks]
+    GD --> GVAL[Gold Validation<br/>92 Checks]
     GVAL --> DK[DuckDB<br/>Analytics Warehouse]
     DK --> PBI[Power BI<br/>Business Intelligence]
 
@@ -43,7 +43,7 @@ flowchart LR
 | **Bronze** | 3 PySpark ingestion scripts (`postgres_to_bronze.py`, `mongo_to_bronze.py`, `kafka_to_bronze.py`) writing raw Parquet to MinIO | ✅ Complete |
 | **Silver** | 3 transform modules + 3 validators + 3 job orchestrators + exploration notebooks per source (EDA/transform/validation combined) | ✅ Complete |
 | **Gold** | **11-table Star Schema** (6 dimensions + 5 facts) written to MinIO/Parquet | ✅ Complete |
-| **Validation** | **93 automated checks** across 3 suites: Schema/Counts (22), Keys/Integrity (25), Business Rules (45) | ✅ 92/92 passing |
+| **Validation** | **92 automated checks** across 3 suites: Schema/Counts (22), Keys/Integrity (25), Business Rules (45) | ✅ 92/92 passing |
 | **Simulation** | 8-phase orchestration, 4 progressive quality gates, 3.5% anomaly target, deterministic replay (seed=42) | ✅ 30/30 tests passing |
 
 ## Tech Stack
@@ -59,7 +59,7 @@ flowchart LR
 | **DuckDB** | Analytics warehouse | Materializes all 11 Gold Star Schema tables from MinIO Parquet with referential integrity validation |
 | **Power BI** | Business intelligence | 2-page executive dashboard built on an 11-table Star Schema & 10 core DAX measures |
 | **Pytest** | Test framework | 30 deterministic simulator tests |
-| **Custom Assertion Framework** | Validation engine | 93-check Gold validation suite (Great Expectations-style) |
+| **Custom Assertion Framework** | Validation engine | 92-check Gold validation suite (Great Expectations-style) |
 
 ## Gold Layer — Star Schema (11 Tables)
 
@@ -210,7 +210,7 @@ python3 -m scripts.storage.silver.jobs.kafka_silver
 python3 -m scripts.storage.gold.validation.run_validation --suite all --verbose
 ```
 
-At completion: Gold tables exist as Parquet in MinIO (`s3a://gold/`), validated with 93/93 checks passing.
+At completion: Gold tables exist as Parquet in MinIO (`s3a://gold/`), validated with 92/92 checks passing.
 
 ## Project Structure
 
@@ -247,7 +247,7 @@ At completion: Gold tables exist as Parquet in MinIO (`s3a://gold/`), validated 
 │   │   │   ├── jobs/                   # postgres_silver.py, mongo_silver.py, kafka_silver.py
 │   │   │   ├── notebooks/              # postgres_exploration.ipynb, mongo_exploration.ipynb, kafka_exploration.ipynb
 │   │   │   └── __init__.py
-│   │   ├── gold/                       # 11-table Star Schema + 93-check Validation
+│   │   ├── gold/                       # 11-table Star Schema + 92-check Validation
 │   │   │   ├── dim_user.py, dim_plan_pricing.py, dim_device.py
 │   │   │   ├── dim_date.py, dim_match.py, dim_video.py
 │   │   │   ├── fact_subscription.py, fact_payment.py, fact_event.py
@@ -284,7 +284,7 @@ flowchart LR
     BRZ --> SLV[Silver<br/>Transforms/Validators/Jobs/Notebooks]
     SLV --> SVAL[Silver Validation]
     SVAL --> GLD[Gold<br/>11-Table Star Schema]
-    GLD --> GVAL[Gold Validation<br/>93 Checks]
+    GLD --> GVAL[Gold Validation<br/>92 Checks]
     
     style SIM fill:#ff6b6b
     style SVAL fill:#c0c0c0
