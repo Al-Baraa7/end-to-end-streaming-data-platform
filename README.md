@@ -1,10 +1,10 @@
 # End-to-End Streaming Data Platform
 
-> A sports-streaming data platform with multi-source ingestion, event-driven processing, and Medallion Architecture — built with Docker, Kafka, Spark, and a 93-check validation suite.
+> A sports-streaming data platform with multi-source ingestion, event-driven processing, and Medallion Architecture — built with Docker, Kafka, Spark, and a 92-check validation suite.
 
 [![Status](https://img.shields.io/badge/status-core%20pipeline%20complete-brightgreen)]()
 [![Stack](https://img.shields.io/badge/stack-Docker%2C%20Spark%2C%20Kafka%2C%20DuckDB-blue)]()
-[![Tests](https://img.shields.io/badge/tests-30%20passing%2C%2093%20checks-blueviolet)]()
+[![Tests](https://img.shields.io/badge/tests-30%20passing%2C%2092%20checks-blueviolet)]()
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)]()
 
 ## Overview
