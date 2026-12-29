@@ -14,7 +14,7 @@ This project implements a football-video streaming data platform end-to-end: thr
 The simulation engine generates deterministic, referentially-consistent test data across all sources using an 8-phase orchestration pipeline with 4 progressive quality gates. 
 The Gold layer is an 11-table star schema (6 dimensions, 5 facts). 
 Everything runs in Docker (Spark, PostgreSQL, MongoDB, MinIO) with Kafka on Aiven Cloud.
-The analytics layer (DuckDB + Power BI) is **complete** — see [Analytics & Business Intelligence](#analytics--business-intelligence--power-bi-).
+The analytics layer (DuckDB + Power BI) is **complete** — see [Analytics & Business Intelligence](#analytics--business-intelligence-power-bi).
 
 ```mermaid
 flowchart LR
