@@ -29,11 +29,12 @@ flowchart LR
     GVAL --> DK[DuckDB<br/>Analytics Warehouse]
     DK --> PBI[Power BI<br/>Business Intelligence]
 
-    style BZ fill:#cd7f32
-    style SV fill:#c0c0c0
-    style GD fill:#ffd700
-    style SVAL fill:#c0c0c0
-    style GVAL fill:#32cd32
+    style BZ fill:#cd7f32,color:#000000,font-weight:bold
+    style SV fill:#c0c0c0,color:#000000,font-weight:bold
+    style GD fill:#ffd700,color:#000000,font-weight:bold
+    style SVAL fill:#c0c0c0,color:#000000,font-weight:bold
+    style GVAL fill:#32cd32,color:#000000,font-weight:bold
+    linkStyle default stroke:#888888,stroke-width:2px
 ```
 
 ## Architecture Highlights
